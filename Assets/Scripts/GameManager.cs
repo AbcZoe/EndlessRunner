@@ -16,21 +16,12 @@ public class GameManager : MonoBehaviour
 
     #endregion
 
-    public float currentScore = 0f;
+    public int currentScore = 0;
 
     public bool isPlaying = false;
 
     public UnityEvent onPlay = new UnityEvent();
     public UnityEvent onGameOver = new UnityEvent();
-
-
-    private void Update()
-    {
-        if (isPlaying)
-        {
-            currentScore += Time.deltaTime;
-        }
-    }
 
     public void StartGame()
     {
@@ -42,7 +33,7 @@ public class GameManager : MonoBehaviour
     public void GameOver()
     {
         onGameOver.Invoke();
-        currentScore = 0f;
+        currentScore = 0;
         isPlaying = false;
         Time.timeScale = 0f;
     }

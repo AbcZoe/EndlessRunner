@@ -513,7 +513,7 @@ Transform:
   m_GameObject: {fileID: 430542606}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -7.31, y: -2.99, z: 0}
+  m_LocalPosition: {x: -7.31, y: -1.83, z: 0}
   m_LocalScale: {x: 1, y: 0.9, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -533,10 +533,10 @@ Rigidbody2D:
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
-  m_Mass: 10
+  m_Mass: 5
   m_LinearDrag: 0
   m_AngularDrag: 0.05
-  m_GravityScale: 5
+  m_GravityScale: 9.8
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -574,14 +574,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rb: {fileID: 430542608}
   GFX: {fileID: 425308950}
-  jumpdForce: 12
+  jumpdForce: 18
   groundLayer:
     serializedVersion: 2
     m_Bits: 64
   feetPos: {fileID: 63656644}
   groundDistance: 0.25
-  jumpTime: 0.25
-  crouchHeight: 0.5
+  jumpTime: 0.15
+  crouchHeight: 0.6
 --- !u!1 &441447633
 GameObject:
   m_ObjectHideFlags: 0
@@ -2052,11 +2052,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   safeStartSegmentPrefab: {fileID: 4338214590747956289, guid: 04892845c069b174ba8d775534237007, type: 3}
   challengeSegmentPrefabs:
+  - {fileID: 6605768906182482861, guid: b5b505c15db659140ad9ca6c8ba92222, type: 3}
   - {fileID: 5151393269945874359, guid: c360e7116366fb74dbb664b4098e5242, type: 3}
   - {fileID: 843224592582810152, guid: ec0897223ee23cd48be78bd4d72d6755, type: 3}
-  - {fileID: 6605768906182482861, guid: bfff84b4d6777ee48849141a1dda8ea3, type: 3}
   - {fileID: 6605768906182482861, guid: 6ba8d6a954662a148a1f6cc24ef72f4d, type: 3}
   - {fileID: 6605768906182482861, guid: e974309f78e74fc4fbddb9dec3d4a759, type: 3}
+  - {fileID: 6605768906182482861, guid: 23d980512fbc8df4793d2b249a460297, type: 3}
   initialSegmentsCount: 5
   segmentLength: 18
   scrollSpeed: 5

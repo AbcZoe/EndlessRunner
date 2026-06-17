@@ -19,8 +19,16 @@ public class PlayerCollision : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Obstacle"))
         {
-            gameObject.SetActive(false);
             GameManager.Instance.GameOver();
+        }
+    }
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("Coin"))
+        {
+            Destroy(other.gameObject);
+            GameManager.Instance.currentScore += 1;
         }
     }
 }
