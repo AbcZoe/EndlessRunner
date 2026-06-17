@@ -9,6 +9,7 @@ TagManager:
   - Shield
   - Star
   - Ground
+  - EnemyBullet
   layers:
   - Default
   - TransparentFX

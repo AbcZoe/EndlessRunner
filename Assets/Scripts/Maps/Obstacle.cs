@@ -13,6 +13,7 @@ public class Obstacle : MonoBehaviour
     // 模擬爆炸效果
     public void Explode()
     {
+        AudioManager.Instance.PlayExplodeSFX();
         // 取得原本障礙物的 SpriteRenderer 與圖片，讓碎片繼承原本的顏色與形狀
         SpriteRenderer originalSR = GetComponentInChildren<SpriteRenderer>();
         Sprite originalSprite = originalSR != null ? originalSR.sprite : null;

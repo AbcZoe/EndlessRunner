@@ -7,19 +7,40 @@ using UnityEngine.UI;
 
 public class UIManager : MonoBehaviour
 {
-    GameManager gm;
+    public static UIManager Instance { get; private set; }
 
+    [SerializeField] private GameObject DataUI;
     [SerializeField] private TextMeshProUGUI hpUI;
     [SerializeField] private Image hpBar;
     [SerializeField] private TextMeshProUGUI scoreUI;
     [SerializeField] private TextMeshProUGUI shieldUI;
-    [SerializeField] private GameObject startMenuUI;
+
+    [SerializeField] private GameObject StartMenuUI;
+    [SerializeField] private TextMeshProUGUI highestScoreText;
+
+    [SerializeField] private GameObject PauseUI;
+
     [SerializeField] private GameObject GameOverUI;
+
+    private void Awake()
+    {
+        // 初始化單例模式
+        if (Instance == null)
+        {
+            Instance = this;
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+    }
 
     private void Start()
     {
-        gm = GameManager.Instance;
-        gm.onGameOver.AddListener(ActivateGameOverUI);
+        GameManager.Instance.onGameOver.AddListener(ActivateGameOverUI);
+
+        // 取得最高分數並轉成字串顯示在 UI Text 上
+        highestScoreText.text = "Highest Score: " + PlayerPrefs.GetInt("HighestScore").ToString();
     }
 
     private void Update()
@@ -29,29 +50,52 @@ public class UIManager : MonoBehaviour
 
     public void PlayButton()
     {
-        gm.StartGame();
-        startMenuUI.SetActive(false);
+        AudioManager.Instance.PlayPlaySFX();
+        GameManager.Instance.StartGame();
+        StartMenuUI.SetActive(false);
+        DataUI.SetActive(true);
         GameOverUI.SetActive(false);
     }
 
     public void ActivateGameOverUI()
     {
+        AudioManager.Instance.PlayLoseSFX();
         GameOverUI.SetActive(true);
+        DataUI.SetActive(false);
+
+        // 取得最高分數並轉成字串顯示在 UI Text 上
+        highestScoreText.text = "Highest Score: " + PlayerPrefs.GetInt("HighestScore").ToString();
+    }
+    
+    public void PauseButton()
+    {
+        AudioManager.Instance.PlayButtonSFX();
+        PauseUI.SetActive(true);
+        GameManager.Instance.Pause();
     }
 
-    public void ToManuButton()
+    public void BackToGameButton()
     {
+        AudioManager.Instance.PlayButtonSFX();
+        PauseUI.SetActive(false);
+        GameManager.Instance.BackToGame();
+    }
+
+    public void BackToMenuButton()
+    {
+        AudioManager.Instance.PlayButtonSFX();
         GameOverUI.SetActive(false);
-        startMenuUI.SetActive(true);
+        DataUI.SetActive(false);
+        StartMenuUI.SetActive(true);
     }
 
     private void RefreshUI()
     {
-        scoreUI.text = gm.PrettyCcore().ToString();
-        hpUI.text = Mathf.RoundToInt((float)gm.GetLifePoints() / gm.maxLifePoints * 100) + "%"; //要加(float)，不然會被當成整數除法 ex.5 / 10 = 0.5 = 0，永遠是0%
-        shieldUI.text = gm.GetShieldCount().ToString();
+        scoreUI.text = GameManager.Instance.PrettyCcore().ToString();
+        hpUI.text = Mathf.RoundToInt((float)GameManager.Instance.GetLifePoints() / GameManager.Instance.maxLifePoints * 100) + "%"; //要加(float)，不然會被當成整數除法 ex.5 / 10 = 0.5 = 0，永遠是0%
+        shieldUI.text = GameManager.Instance.GetShieldCount().ToString();
 
-        float target = (float)gm.GetLifePoints() / gm.maxLifePoints;
+        float target = (float)GameManager.Instance.GetLifePoints() / GameManager.Instance.maxLifePoints;
 
         // 平滑過渡血條的填充量
         hpBar.fillAmount =

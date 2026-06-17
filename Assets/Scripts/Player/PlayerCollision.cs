@@ -69,12 +69,14 @@ public class PlayerCollision : MonoBehaviour
 
         if (other.CompareTag("Shield"))
         {
+            AudioManager.Instance.PlayGetItemSFX();
             Destroy(other.gameObject);
             GameManager.Instance.CollectShield();
         }
 
         if (other.CompareTag("Star"))
         {
+            AudioManager.Instance.PlayGetItemSFX();
             Destroy(other.gameObject);
             EatBoostItem();
         }
@@ -91,6 +93,7 @@ public class PlayerCollision : MonoBehaviour
         CameraShake cameraShake = Camera.main.GetComponent<CameraShake>();
         if (cameraShake != null)
         {
+            AudioManager.Instance.PlayDamageSFX();
             if (GameManager.Instance.GetShieldCount() > 0)
             {
                 cameraShake.start = true;

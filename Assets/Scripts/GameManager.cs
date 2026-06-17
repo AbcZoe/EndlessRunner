@@ -5,7 +5,7 @@ using UnityEngine.Events;
 
 public class GameManager : MonoBehaviour
 {
-    public static GameManager Instance;
+    public static GameManager Instance { get; private set; }
     public int targetFrameRate = 60;
 
     // Game state variables
@@ -20,8 +20,16 @@ public class GameManager : MonoBehaviour
     public UnityEvent onGameOver = new UnityEvent();
 
     private void Awake()
-    {
-        if (Instance == null) Instance = this;
+    {   
+        // 初始化單例模式
+        if (Instance == null)
+        {
+            Instance = this;
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
         Application.targetFrameRate = targetFrameRate;
         Application.runInBackground = true;
     }
@@ -29,6 +37,12 @@ public class GameManager : MonoBehaviour
     #region Game state management
     public void StartGame()
     {
+        GameObject[] existingBullets = GameObject.FindGameObjectsWithTag("EnemyBullet");
+        foreach (GameObject bullet in existingBullets)
+        {
+            Destroy(bullet);
+        }
+        
         LifePoints = maxLifePoints;
         shieldCount = 0;
         currentScore = 0;
@@ -47,9 +61,34 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    public void Pause()
+    {
+        Time.timeScale = 0f;
+        isPlaying = false;
+    }
+
+    public void BackToGame()
+    {
+        isPlaying = true;
+        Time.timeScale = 1f;
+    }
+
     public void GameOver()
     {
         onGameOver.Invoke();
+
+        // 如果目前分數大於歷史最高分數
+        if (currentScore > PlayerPrefs.GetInt("HighestScore", 0))
+        {
+            // 更新最高分數
+            PlayerPrefs.SetInt("HighestScore", currentScore);
+
+            // 記憶體寫入硬碟（確保資料有成功儲存）
+            PlayerPrefs.Save();
+
+            Debug.Log("新紀錄！最高分數已更新為: " + currentScore);
+        }
+
         isPlaying = false;
         Time.timeScale = 0f;
     }
@@ -60,6 +99,7 @@ public class GameManager : MonoBehaviour
     {
         currentScore += 1;
     }
+
     #endregion
 
     #region Shield management

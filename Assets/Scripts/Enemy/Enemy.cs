@@ -69,6 +69,7 @@ public class Enemy : MonoBehaviour
     {
         if (isDead || !GameManager.Instance.isPlaying) return;
 
+        AudioManager.Instance.PlayEnemyHurtSFX();
         currentHp--;
         UpdateHPUI();
 
@@ -96,6 +97,7 @@ public class Enemy : MonoBehaviour
             {
                 // 發射子彈
                 Instantiate(bulletPrefab, transform.position, Quaternion.identity);
+                AudioManager.Instance.PlayAttackSFX();
             }
         }
     }
@@ -115,7 +117,7 @@ public class Enemy : MonoBehaviour
         // 給它一點點隨機向上的微弱推力，營造「被擊中後先彈一下再墜落」的效果
         rb.AddForce(new Vector2(Random.Range(-1f, 1f), 3f), ForceMode2D.Impulse);
 
-        // 💡 這裡不要立刻銷毀，等著觸發 OnCollisionEnter2D 撞擊地面
+        // 這裡不要立刻銷毀，等著觸發 OnCollisionEnter2D 撞擊地面
         yield return null;
     }
 
@@ -124,8 +126,7 @@ public class Enemy : MonoBehaviour
         // 只有在死掉掉落、且撞到地板（可透過 Tag 判斷）時才碎裂
         if (isDead && collision.gameObject.CompareTag("Ground"))
         {
-            // 呼叫你上一部分的 2D 碎裂爆炸代碼！
-            // 💡 確保敵人身上或子物件有 Obstacle 腳本，或是我們把爆炸代碼貼到這裡
+            // 呼叫你障礙物的 2D 碎裂爆炸代碼！
             Obstacle obstacleComponent = GetComponentInChildren<Obstacle>();
             if (obstacleComponent != null)
             {
