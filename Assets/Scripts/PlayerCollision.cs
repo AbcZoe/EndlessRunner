@@ -47,9 +47,11 @@ public class PlayerCollision : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Obstacle"))
         {
+
             if (isBoosting)
             {
                 Debug.Log("加速衝刺中，無視障礙物！");
+                collision.gameObject.GetComponent<Obstacle>().Explode();
                 return;
             }
 
@@ -86,15 +88,21 @@ public class PlayerCollision : MonoBehaviour
             return;
         }
 
-        if (GameManager.Instance.GetShieldCount() > 0)
+        CameraShake cameraShake = Camera.main.GetComponent<CameraShake>();
+        if (cameraShake != null)
         {
-            GameManager.Instance.DeductShield();
-            StartCoroutine(ActivateShield());
-        }
-        else
-        {
-            GameManager.Instance.LoseLife();
-            StartCoroutine(ActivateShield());
+            if (GameManager.Instance.GetShieldCount() > 0)
+            {
+                cameraShake.start = true;
+                GameManager.Instance.DeductShield();
+                StartCoroutine(ActivateShield());
+            }
+            else
+            {
+                cameraShake.start = true;
+                GameManager.Instance.LoseLife();
+                StartCoroutine(ActivateShield());
+            }
         }
     }
 
