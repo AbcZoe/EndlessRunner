@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 7149834911835696602}
   m_Layer: 0
   m_Name: Triangle (1)
-  m_TagString: Star
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -94,9 +94,10 @@ GameObject:
   m_Component:
   - component: {fileID: 6914105047661529202}
   - component: {fileID: 6252771211769909202}
+  - component: {fileID: 6330679145104630780}
   m_Layer: 0
   m_Name: SpeedUp
-  m_TagString: Star
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -153,6 +154,18 @@ CircleCollider2D:
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
   m_Radius: 0.5
+--- !u!114 &6330679145104630780
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1091036525757752674}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be7d36b57ff2b3241ae458fa88ed4175, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &5753075089306979456
 GameObject:
   m_ObjectHideFlags: 0
@@ -165,7 +178,7 @@ GameObject:
   - component: {fileID: 7132684878512835912}
   m_Layer: 0
   m_Name: Triangle
-  m_TagString: Star
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

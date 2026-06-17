@@ -37,12 +37,13 @@ public class GameManager : MonoBehaviour
     #region Game state management
     public void StartGame()
     {
-        GameObject[] existingBullets = GameObject.FindGameObjectsWithTag("EnemyBullet");
-        foreach (GameObject bullet in existingBullets)
+        EnemyBullet[] bullets = FindObjectsByType<EnemyBullet>(FindObjectsSortMode.None);
+
+        foreach (EnemyBullet bullet in bullets)
         {
-            Destroy(bullet);
+            Destroy(bullet.gameObject);
         }
-        
+
         LifePoints = maxLifePoints;
         shieldCount = 0;
         currentScore = 0;

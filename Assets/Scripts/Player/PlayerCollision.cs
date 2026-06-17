@@ -45,7 +45,7 @@ public class PlayerCollision : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.CompareTag("Obstacle"))
+        if (collision.gameObject.GetComponent<Obstacle>() != null)
         {
 
             if (isBoosting)
@@ -61,20 +61,20 @@ public class PlayerCollision : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("Coin"))
+        if (other.GetComponent<Coin>() != null)
         {
             Destroy(other.gameObject);
             GameManager.Instance.AddScore();
         }
 
-        if (other.CompareTag("Shield"))
+        if (other.GetComponent<Shield>() != null)
         {
             AudioManager.Instance.PlayGetItemSFX();
             Destroy(other.gameObject);
             GameManager.Instance.CollectShield();
         }
 
-        if (other.CompareTag("Star"))
+        if (other.GetComponent<Star>() != null)
         {
             AudioManager.Instance.PlayGetItemSFX();
             Destroy(other.gameObject);

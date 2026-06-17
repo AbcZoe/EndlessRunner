@@ -36,8 +36,6 @@ public class Obstacle : MonoBehaviour
     void CreatePiece2D(Vector2 coordinates, Sprite sprite, Color color, int sortingOrder)
     {
         GameObject piece = new GameObject("ExplosionPiece");
-        // 【核心修改】將生成的碎片設定為我們剛剛在 Unity 創立的圖層，讓他們只可以跟特定層級互動
-        piece.layer = LayerMask.NameToLayer("ExplosionPiece");
 
         SpriteRenderer sr = piece.AddComponent<SpriteRenderer>();
         sr.sprite = sprite;
@@ -56,7 +54,16 @@ public class Obstacle : MonoBehaviour
 
         // 加入 2D 剛體與 2D 碰撞體
         Rigidbody2D rb2D = piece.AddComponent<Rigidbody2D>();
-        piece.AddComponent<BoxCollider2D>(); 
+        piece.AddComponent<BoxCollider2D>();
+        PlayerCollision player = FindFirstObjectByType<PlayerCollision>();
+
+        if (player != null)
+        {
+            //  讓碎片的碰撞體忽略玩家的碰撞體，避免碎片飛出來砸到玩家反而造成二次傷害
+            Physics2D.IgnoreCollision(
+                piece.GetComponent<Collider2D>(),
+                player.GetComponent<Collider2D>());
+        }
 
         // 自定義 2D 爆炸力
         Vector2 explosionCenter = transform.position;

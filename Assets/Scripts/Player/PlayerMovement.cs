@@ -7,7 +7,6 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private Rigidbody2D rb;
     [SerializeField] private Transform GFX;
     [SerializeField] private float jumpdForce = 10f;
-    [SerializeField] private LayerMask groundLayer;
     [SerializeField] private Transform feetPos;
     [SerializeField] private float groundDistance = 0.25f;
     [SerializeField] private float jumpTime = 0.3f;
@@ -19,8 +18,8 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
-        isGrounded = Physics2D.OverlapCircle(feetPos.position, groundDistance, groundLayer);
-        
+        isGrounded = CheckGround();
+
         #region Jumping
         if (Input.GetKeyDown(KeyCode.W) && isGrounded)
         {
@@ -65,6 +64,24 @@ public class PlayerMovement : MonoBehaviour
         }
         #endregion
 
+    }
+
+    private bool CheckGround()
+    {
+        Collider2D[] hits =
+            Physics2D.OverlapCircleAll(
+                feetPos.position,
+                groundDistance);
+
+        foreach (Collider2D hit in hits)
+        {
+            if (hit.GetComponent<Ground>() != null)
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
 }

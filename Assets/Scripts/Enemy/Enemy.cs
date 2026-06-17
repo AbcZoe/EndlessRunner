@@ -123,8 +123,8 @@ public class Enemy : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        // 只有在死掉掉落、且撞到地板（可透過 Tag 判斷）時才碎裂
-        if (isDead && collision.gameObject.CompareTag("Ground"))
+        // 只有在死掉掉落、且撞到地板時才碎裂
+        if (isDead && collision.gameObject.GetComponent<Ground>() != null)
         {
             // 呼叫你障礙物的 2D 碎裂爆炸代碼！
             Obstacle obstacleComponent = GetComponentInChildren<Obstacle>();

@@ -3,13 +3,7 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 2
-  tags:
-  - Obstacle
-  - Coin
-  - Shield
-  - Star
-  - Ground
-  - EnemyBullet
+  tags: []
   layers:
   - Default
   - TransparentFX
@@ -17,9 +11,9 @@ TagManager:
   - 
   - Water
   - UI
-  - Ground
-  - ExplosionPiece
-  - Player
+  - 
+  - 
+  - 
   - 
   - 
   - 

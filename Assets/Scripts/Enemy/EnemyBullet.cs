@@ -23,18 +23,14 @@ public class EnemyBullet : MonoBehaviour
         rb.gravityScale = 0f;
 
         // 2. 尋找玩家
-        GameObject player = GameObject.FindGameObjectWithTag("Player");
-        
+        PlayerMovement player = FindFirstObjectByType<PlayerMovement>();
+
         Vector2 moveDirection;
 
         if (player != null)
         {
-            // 【核心公式】 目的地(玩家位置) - 出發地(子彈當前位置) = 方向向量
+            // 目的地(玩家位置) - 出發地(子彈當前位置) = 方向向量
             moveDirection = ((Vector2)player.transform.position - (Vector2)transform.position).normalized;
-            
-            // 【選擇性效果】讓子彈的圖片旋轉，朝向玩家的方向（看起來更逼真）
-            float angle = Mathf.Atan2(moveDirection.y, moveDirection.x) * Mathf.Rad2Deg;
-            transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
         }
         else
         {
@@ -55,7 +51,7 @@ public class EnemyBullet : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D collision)
     {
         // 撞到玩家
-        if (collision.CompareTag("Player"))
+        if (collision.GetComponent<PlayerCollision>() != null)
         {
             // 觸發玩家扣血邏輯
             PlayerCollision playerCollision = collision.GetComponent<PlayerCollision>();
@@ -67,7 +63,7 @@ public class EnemyBullet : MonoBehaviour
             Destroy(gameObject); 
         }
         // 撞到地面也銷毀
-        else if (collision.CompareTag("Ground"))
+        else if (collision.GetComponent<Ground>() != null)
         {
             Destroy(gameObject);
         }
