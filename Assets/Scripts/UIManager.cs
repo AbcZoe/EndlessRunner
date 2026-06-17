@@ -7,7 +7,9 @@ public class UIManager : MonoBehaviour
 {
     GameManager gm;
 
+    [SerializeField] private TextMeshProUGUI hpUI;
     [SerializeField] private TextMeshProUGUI scoreUI;
+    [SerializeField] private TextMeshProUGUI shieldUI;
     [SerializeField] private GameObject startMenuUI;
     [SerializeField] private GameObject GameOverUI;
 
@@ -37,6 +39,8 @@ public class UIManager : MonoBehaviour
 
     private void OnGUI()
     {
-        scoreUI.text = gm.PrettyCcore();
+        scoreUI.text = gm.PrettyCcore().ToString();
+        hpUI.text = gm.GetLifePoints().ToString();
+        shieldUI.text = gm.GetShieldCount().ToString();
     }
 }

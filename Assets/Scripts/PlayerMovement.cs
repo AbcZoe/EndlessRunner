@@ -11,7 +11,6 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private Transform feetPos;
     [SerializeField] private float groundDistance = 0.25f;
     [SerializeField] private float jumpTime = 0.3f;
-
     [SerializeField] private float crouchHeight = 0.5f;
 
     private bool isGrounded = false;
@@ -21,7 +20,7 @@ public class PlayerMovement : MonoBehaviour
     private void Update()
     {
         isGrounded = Physics2D.OverlapCircle(feetPos.position, groundDistance, groundLayer);
-
+        
         #region Jumping
         if (Input.GetKeyDown(KeyCode.Space) && isGrounded)
         {
@@ -50,7 +49,7 @@ public class PlayerMovement : MonoBehaviour
         #endregion
 
         #region Crouching
-        if (Input.GetKeyDown(KeyCode.DownArrow) && isGrounded)
+        if (Input.GetKey(KeyCode.DownArrow) && isGrounded)
         {
             GFX.localScale = new Vector3(GFX.localScale.x, crouchHeight, GFX.localScale.z);
         }

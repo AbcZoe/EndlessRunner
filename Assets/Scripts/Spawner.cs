@@ -12,23 +12,26 @@ public class Spawner : MonoBehaviour
     [Tooltip("請拖入其他包含障礙物、坑洞的隨機挑戰區塊 Prefabs")]
     [SerializeField] private GameObject[] challengeSegmentPrefabs; // 原本的隨機挑戰區塊陣列
     
-    [SerializeField] private int initialSegmentsCount = 5;    
-    [SerializeField] private float segmentLength = 20f;       
+    [Header("衝刺道具設定")]
+    [Tooltip("加速倍率")]
+    [SerializeField] private float boostSpeedMultiplier = 2.5f; // 吃到道具後的加速倍率
+    private bool isBoosting = false; // 目前是否處於衝刺加速狀態   
 
     [Header("基礎數值 (初始值)")]
+    [SerializeField] private int initialSegmentsCount = 5;    
+    [SerializeField] private float segmentLength = 20f;    
     public float scrollSpeed = 5f;         
     [Range(0, 1)] public float speedFactor = 0.2f; 
 
     [Header("運行時實際數值")]
     public float _currentScrollSpeed;      
-
     private float timeAlive;               
     private Vector3 nextSpawnPosition;     
     private List<GameObject> activeSegments = new List<GameObject>(); 
 
     private void Start()
     {
-        // 遊戲一啟動，在原地鋪好包含安全平地的第一批地圖
+        // 遊戲一啟動，讓玩家有地方站
         InitializeFirstMap();
 
         // 監聽遊戲正式開始事件
@@ -50,11 +53,22 @@ public class Spawner : MonoBehaviour
         }
     }
 
+    #region 速度與移動計算
     private void CalculateSpeed()
     {
-        _currentScrollSpeed = scrollSpeed * Mathf.Pow(timeAlive, speedFactor);
-    }
+        float baseSpeed = scrollSpeed * Mathf.Pow(timeAlive, speedFactor);
 
+        // 如果正在衝刺，就把基礎速度乘上倍率；否則保持原樣
+        if (isBoosting)
+        {
+            _currentScrollSpeed = baseSpeed * boostSpeedMultiplier;
+        }
+        else
+        {
+            _currentScrollSpeed = baseSpeed;
+        }
+    }
+    
     private void MoveSegments()
     {
         foreach (GameObject segment in activeSegments)
@@ -64,14 +78,11 @@ public class Spawner : MonoBehaviour
         
         nextSpawnPosition += Vector3.left * _currentScrollSpeed * Time.deltaTime;
     }
+    #endregion
 
-    /// <summary>
-    /// 初始化地圖：確保第一塊絕對是安全平地，後面才接挑戰區塊
-    /// </summary>
+    #region 生成與回收地圖區塊
     private void InitializeFirstMap()
     {
-        ClearAllSegments();
-
         // 從 Spawner 的位置開始往右鋪路
         nextSpawnPosition = transform.position;
 
@@ -91,18 +102,7 @@ public class Spawner : MonoBehaviour
         }
     }
 
-    private void ResetSpawner()
-    {
-        timeAlive = 1f;
-        _currentScrollSpeed = scrollSpeed;
-
-        // 重新開始時，再次鋪好帶有安全平地的地圖
-        InitializeFirstMap();
-    }
-
-    /// <summary>
     /// 生成專屬的安全平地
-    /// </summary>
     private void SpawnSafeSegment()
     {
         if (safeStartSegmentPrefab == null)
@@ -118,9 +118,7 @@ public class Spawner : MonoBehaviour
         nextSpawnPosition += new Vector3(segmentLength, 0, 0);
     }
 
-    /// <summary>
     /// 隨機抽取挑戰區塊生成
-    /// </summary>
     private void SpawnRandomChallengeSegment()
     {
         if (challengeSegmentPrefabs.Length == 0) return;
@@ -133,11 +131,10 @@ public class Spawner : MonoBehaviour
         nextSpawnPosition += new Vector3(segmentLength, 0, 0);
     }
 
-    /// <summary>
-    /// 遊戲進行中的循環：當前方區塊移出螢幕，後面補上的【一律是挑戰區塊】
-    /// </summary>
+    // 補上區塊
     private void CheckAndLifecycleSegments()
     {
+        // 當第一塊的區塊完全移出左邊螢幕外，就把它刪掉，並在後面補上一個新的挑戰區塊
         if (activeSegments.Count > 0 && activeSegments[0].transform.position.x < transform.position.x - segmentLength)
         {
             GameObject oldSegment = activeSegments[0];
@@ -149,6 +146,16 @@ public class Spawner : MonoBehaviour
         }
     }
 
+    private void ResetSpawner()
+    {
+        timeAlive = 1f;
+        _currentScrollSpeed = scrollSpeed;
+
+        ClearAllSegments();
+        InitializeFirstMap();
+    }
+
+    //  清空現有區塊（重新開始遊戲時)
     private void ClearAllSegments()
     {
         foreach (GameObject segment in activeSegments)
@@ -157,4 +164,18 @@ public class Spawner : MonoBehaviour
         }
         activeSegments.Clear();
     }
+    #endregion
+    
+    #region 衝刺加速相關
+    public void StartBoostSpeed()
+    {
+        isBoosting = true;
+    }
+
+    public void EndBoostSpeed()
+    {
+        isBoosting = false;
+    }
+    #endregion
+    
 }
