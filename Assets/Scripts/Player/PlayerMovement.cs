@@ -22,13 +22,13 @@ public class PlayerMovement : MonoBehaviour
         isGrounded = Physics2D.OverlapCircle(feetPos.position, groundDistance, groundLayer);
         
         #region Jumping
-        if (Input.GetKeyDown(KeyCode.Space) && isGrounded)
+        if (Input.GetKeyDown(KeyCode.W) && isGrounded)
         {
             isJumping = true;
             rb.velocity = Vector2.up * jumpdForce;
         }
 
-        if (isJumping && Input.GetKey(KeyCode.Space))
+        if (isJumping && Input.GetKey(KeyCode.W))
         {
             if (jumpTimer <= jumpTime)
             {
@@ -41,7 +41,7 @@ public class PlayerMovement : MonoBehaviour
             }
         }
 
-        if (Input.GetButtonUp("Jump"))
+        if (Input.GetKeyUp(KeyCode.W))
         {
             isJumping = false;
             jumpTimer = 0f;
@@ -49,17 +49,17 @@ public class PlayerMovement : MonoBehaviour
         #endregion
 
         #region Crouching
-        if (Input.GetKey(KeyCode.DownArrow) && isGrounded)
+        if (Input.GetKey(KeyCode.D) && isGrounded)
         {
             GFX.localScale = new Vector3(GFX.localScale.x, crouchHeight, GFX.localScale.z);
         }
 
-        if (isJumping && Input.GetKey(KeyCode.DownArrow))
+        if (isJumping && Input.GetKey(KeyCode.D))
         {
             GFX.localScale = new Vector3(GFX.localScale.x, 1f, GFX.localScale.z);
         }
 
-        if (Input.GetKeyUp(KeyCode.DownArrow))
+        if (Input.GetKeyUp(KeyCode.D))
         {
             GFX.localScale = new Vector3(GFX.localScale.x, 1f, GFX.localScale.z);
         }

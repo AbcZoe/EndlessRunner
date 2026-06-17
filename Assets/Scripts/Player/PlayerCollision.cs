@@ -81,9 +81,9 @@ public class PlayerCollision : MonoBehaviour
 
     }
 
-    private void HandleObstacleHit()
+    public void HandleObstacleHit()
     {
-        if(isShielding)
+        if (isShielding || isBoosting)
         {
             return;
         }
