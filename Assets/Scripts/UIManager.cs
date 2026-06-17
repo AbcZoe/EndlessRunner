@@ -62,9 +62,6 @@ public class UIManager : MonoBehaviour
         AudioManager.Instance.PlayLoseSFX();
         GameOverUI.SetActive(true);
         DataUI.SetActive(false);
-
-        // 取得最高分數並轉成字串顯示在 UI Text 上
-        highestScoreText.text = "Highest Score: " + PlayerPrefs.GetInt("HighestScore").ToString();
     }
     
     public void PauseButton()
@@ -87,6 +84,9 @@ public class UIManager : MonoBehaviour
         GameOverUI.SetActive(false);
         DataUI.SetActive(false);
         StartMenuUI.SetActive(true);
+
+        // 取得最高分數並轉成字串顯示在 UI Text 上
+        highestScoreText.text = "Highest Score: " + PlayerPrefs.GetInt("HighestScore").ToString();
     }
 
     private void RefreshUI()

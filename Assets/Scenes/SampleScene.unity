@@ -1972,7 +1972,7 @@ MonoBehaviour:
   playerTransform: {fileID: 430542607}
   startSpawningAfterTime: 10
   minSpawnDelay: 5
-  maxSpawnDelay: 20
+  maxSpawnDelay: 15
   maxEnemiesInScreen: 2
 --- !u!1 &830874973
 GameObject:

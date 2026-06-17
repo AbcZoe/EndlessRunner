@@ -78,7 +78,7 @@ public class GameManager : MonoBehaviour
         onGameOver.Invoke();
 
         // 如果目前分數大於歷史最高分數
-        if (currentScore > PlayerPrefs.GetInt("HighestScore", 0))
+        if (currentScore > PlayerPrefs.GetInt("HighestScore"))
         {
             // 更新最高分數
             PlayerPrefs.SetInt("HighestScore", currentScore);
