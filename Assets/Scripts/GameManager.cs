@@ -5,19 +5,12 @@ using UnityEngine.Events;
 
 public class GameManager : MonoBehaviour
 {
-    #region Singleton
-
     public static GameManager Instance;
-
-    private void Awake()
-    {
-        if (Instance == null) Instance = this;
-    }
-
-    #endregion
+    public int targetFrameRate = 60;
 
     // Game state variables
     private int LifePoints = 10;
+    [SerializeField] public int maxLifePoints = 10;
     private int currentScore = 0;
     private int shieldCount = 0;
 
@@ -26,10 +19,17 @@ public class GameManager : MonoBehaviour
     public UnityEvent onPlay = new UnityEvent();
     public UnityEvent onGameOver = new UnityEvent();
 
+    private void Awake()
+    {
+        if (Instance == null) Instance = this;
+        Application.targetFrameRate = targetFrameRate;
+        Application.runInBackground = true;
+    }
+
     #region Game state management
     public void StartGame()
     {
-        LifePoints = 10;
+        LifePoints = maxLifePoints;
         shieldCount = 0;
         currentScore = 0;
         Time.timeScale = 1f;
