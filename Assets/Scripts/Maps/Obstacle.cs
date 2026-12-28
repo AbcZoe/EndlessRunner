@@ -18,7 +18,7 @@ public class Obstacle : MonoBehaviour
         SpriteRenderer originalSR = GetComponentInChildren<SpriteRenderer>();
         Sprite originalSprite = originalSR != null ? originalSR.sprite : null;
         Color originalColor = originalSR != null ? originalSR.color : Color.white;
-        int originalSortingOrder = originalSR != null ? originalSR.sortingOrder : 0;
+        int originalSortingOrder = originalSR != null ? originalSR.sortingOrder : 0; // Sorting Order（圖層顯示順序）
 
         // 生成碎片
         for (int x = 0; x < cubePerAxis; x++)
@@ -32,7 +32,7 @@ public class Obstacle : MonoBehaviour
         Destroy(gameObject);
     }
 
-    // 生成 2D 碎片並賦予爆炸推力
+    // 生成 2D 碎片並賦予爆炸推力，碎片編號(coordinates)
     void CreatePiece2D(Vector2 coordinates, Sprite sprite, Color color, int sortingOrder)
     {
         GameObject piece = new GameObject("ExplosionPiece");
@@ -48,15 +48,16 @@ public class Obstacle : MonoBehaviour
         piece.transform.localScale = pieceScale;
 
         // 計算碎片生成的 2D 世界座標位置
-        Vector2 firstPiecePos = (Vector2)transform.position - ((Vector2)transform.localScale / 2f) + ((Vector2)pieceScale / 2f);
+        // 找到障礙物左下角的座標，並加上碎片的一半大小(為了對齊原點)，讓碎片從左下角開始生成
+        Vector2 firstPiecePos = (Vector2)transform.position - ((Vector2)transform.localScale / 2f) + ((Vector2)pieceScale / 2f); 
         Vector2 finalPos = firstPiecePos + Vector2.Scale(coordinates, (Vector2)pieceScale);
         piece.transform.position = new Vector3(finalPos.x, finalPos.y, transform.position.z);
 
         // 加入 2D 剛體與 2D 碰撞體
         Rigidbody2D rb2D = piece.AddComponent<Rigidbody2D>();
         piece.AddComponent<BoxCollider2D>();
-        PlayerCollision player = FindFirstObjectByType<PlayerCollision>();
 
+        PlayerCollision player = FindFirstObjectByType<PlayerCollision>();
         if (player != null)
         {
             //  讓碎片的碰撞體忽略玩家的碰撞體，避免碎片飛出來砸到玩家反而造成二次傷害

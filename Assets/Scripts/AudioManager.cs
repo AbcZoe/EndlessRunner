@@ -60,8 +60,6 @@ public class AudioManager : MonoBehaviour
     #endregion
 
     #region SFX 音效
-    // 使用 PlayOneShot 可以讓多個音效同時重疊播放，不會互相覆蓋
-
     public void PlayDamageSFX()
     {
         sfxAudioSource.PlayOneShot(damge_sfx);

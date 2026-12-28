@@ -20,8 +20,8 @@ public class Spawner : MonoBehaviour
     [Header("基礎數值 (初始值)")]
     [SerializeField] private int initialSegmentsCount = 5;    
     [SerializeField] private float segmentLength = 20f;    
-    public float scrollSpeed = 5f;         
-    [Range(0, 1)] public float speedFactor = 0.2f; 
+    public float scrollSpeed = 5f;  // 基礎地圖移動速度       
+    [Range(0, 1)] public float speedFactor = 0.2f; // 難度(速度)成長係數
 
     [Header("運行時實際數值")]
     public float _currentScrollSpeed;      
@@ -88,7 +88,6 @@ public class Spawner : MonoBehaviour
 
         for (int i = 0; i < initialSegmentsCount; i++)
         {
-            // 【核心邏輯修改】
             if (i == 0)
             {
                 // 當 i == 0 時，強行生成安全平地

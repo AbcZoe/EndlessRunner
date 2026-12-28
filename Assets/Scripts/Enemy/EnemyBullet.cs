@@ -46,8 +46,6 @@ public class EnemyBullet : MonoBehaviour
         Destroy(gameObject, lifeTime); 
     }
 
-    // 因為速度已經交給 Rigidbody2D 處理了，所以原本 Update 裡面的 Translate 必須完全刪除！
-
     private void OnTriggerEnter2D(Collider2D collision)
     {
         // 撞到玩家
