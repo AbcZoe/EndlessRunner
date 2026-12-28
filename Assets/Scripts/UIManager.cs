@@ -52,8 +52,15 @@ public class UIManager : MonoBehaviour
         AudioManager.Instance.PlayPlaySFX();
         GameManager.Instance.StartGame();
         StartMenuUI.SetActive(false);
-        DataUI.SetActive(true);
+        PauseUI.SetActive(false);
         GameOverUI.SetActive(false);
+        DataUI.SetActive(true);
+    }
+
+    public void QuitButton()
+    {
+        AudioManager.Instance.PlayLoseSFX();
+        Application.Quit();
     }
 
     public void ActivateGameOverUI()
@@ -73,14 +80,15 @@ public class UIManager : MonoBehaviour
     public void BackToGameButton()
     {
         AudioManager.Instance.PlayButtonSFX();
-        PauseUI.SetActive(false);
         GameManager.Instance.BackToGame();
+        PauseUI.SetActive(false);
     }
 
     public void BackToMenuButton()
     {
         AudioManager.Instance.PlayButtonSFX();
         GameOverUI.SetActive(false);
+        PauseUI.SetActive(false);
         DataUI.SetActive(false);
         StartMenuUI.SetActive(true);
 

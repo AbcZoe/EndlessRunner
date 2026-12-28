@@ -64,6 +64,7 @@ public class GameManager : MonoBehaviour
 
     public void Pause()
     {
+        SetHighestScore();
         Time.timeScale = 0f;
         isPlaying = false;
     }
@@ -74,10 +75,8 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 1f;
     }
 
-    public void GameOver()
+    private void SetHighestScore()
     {
-        onGameOver.Invoke();
-
         // 如果目前分數大於歷史最高分數
         if (currentScore > PlayerPrefs.GetInt("HighestScore"))
         {
@@ -89,6 +88,12 @@ public class GameManager : MonoBehaviour
 
             Debug.Log("新紀錄！最高分數已更新為: " + currentScore);
         }
+    }
+
+    private void GameOver()
+    {
+        onGameOver.Invoke();
+        SetHighestScore();
 
         isPlaying = false;
         Time.timeScale = 0f;

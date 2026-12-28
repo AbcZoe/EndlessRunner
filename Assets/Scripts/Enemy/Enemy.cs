@@ -62,10 +62,46 @@ public class Enemy : MonoBehaviour
         float offsetY = Mathf.Sin(Time.time * 3f + randomSeedY) * hoverRangeY;
 
         transform.position = hoverCenterPos + new Vector3(offsetX, offsetY, 0f);
+
+        // 點擊判斷，支援電腦滑鼠 + 手機多點觸控
+        CheckHitInput();
+    }
+    
+    private void CheckHitInput()
+    {
+        // 1. 處理手機多點觸控（就算另一隻手正按住跳躍按鈕，這隻手一樣能打怪）
+        if (Input.touchCount > 0)
+        {
+            foreach (Touch touch in Input.touches)
+            {
+                if (touch.phase == TouchPhase.Began)
+                {
+                    CheckScreenPositionHit(touch.position);
+                }
+            }
+        }
+        // 2. 處理電腦滑鼠點擊（在 Unity Editor 測試時用）
+        else if (Input.GetMouseButtonDown(0))
+        {
+            CheckScreenPositionHit(Input.mousePosition);
+        }
+    }
+
+    private void CheckScreenPositionHit(Vector2 screenPos)
+    {
+        // 把螢幕座標轉成 2D 世界座標
+        Vector2 worldPos = Camera.main.ScreenToWorldPoint(screenPos);
+
+        // 檢查該位置是否碰到這個敵人身上的 Collider2D
+        Collider2D hit = Physics2D.OverlapPoint(worldPos);
+        if (hit != null && hit.gameObject == gameObject)
+        {
+            TakeDamage();
+        }
     }
 
     // 當滑鼠點擊到掛有此 2D 碰撞體 (Collider2D) 的物件時觸發
-    private void OnMouseDown()
+    private void TakeDamage()
     {
         if (isDead || !GameManager.Instance.isPlaying) return;
 
